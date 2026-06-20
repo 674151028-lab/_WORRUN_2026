@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORRUN FUN TOGETHER 2026</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chonburi&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #0047a3;
+            --accent-color: #d4af37;
+            --bg-color: #f4f6f9;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* ส่วนควบคุมและรับข้อมูล */
+        .control-panel {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            position: relative;
+            flex: 1;
+            min-width: 280px;
+            max-width: 500px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(0, 71, 163, 0.2);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-generate {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-generate:hover {
+            background-color: #003375;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 71, 163, 0.3);
+        }
+
+        .btn-download {
+            background-color: var(--accent-color);
+            color: #333;
+        }
+
+        .btn-download:hover {
+            background-color: #c19e2e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* ส่วนแสดงผลเกียรติบัตร (Responsive Wrapper) */
+        .certificate-wrapper {
+            width: 100%;
+            overflow: auto;
+            margin-top: 10px;
+            background: #eef0f3;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* ขนาดจริงของเกียรติบัตรตามที่กำหนด 1600x1131 */
+        #certificate-container {
+            position: relative;
+            width: 1600px;
+            height: 1131px;
+            background-image: url('background.jpg'); /* ใส่ชื่อไฟล์ภาพพื้นหลังของคุณที่นี่ */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform-origin: top center;
+            flex-shrink: 0;
+        }
+
+        /* กรอบสำหรับแสดงชื่อ */
+        .name-container {
+            position: absolute;
+            top: 410px; /* ตำแหน่งที่กำหนด */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%; /* จำกัดพื้นที่ความกว้างสูงสุดไม่ให้ล้นเกียรติบัตร */
+            height: 130px; /* ขยายส่วนสูงขึ้นเล็กน้อยจาก 120px เพื่อรองรับสระของฟอนต์ Chonburi */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        /* ข้อความชื่อ - เปลี่ยนเป็นฟอนต์ Chonburi */
+        #cert-name {
+            font-family: 'Chonburi', serif; /* บังคับใช้ฟอนต์ Chonburi เฉพาะชื่อ */
+            font-size: 60px;
+            font-weight: normal; /* ปรับเป็น normal เนื่องจากตัวฟอนต์ Chonburi หนาอยู่แล้ว */
+            color: #0047a3;
+            text-align: center;
+            white-space: nowrap; /* ห้ามขึ้นบรรทัดใหม่ */
+            line-height: 1.2;
+        }
+
+        /* ปรับสเกลหน้าจอสำหรับ Mobile / Tablet */
+        @media (max-width: 1200px) {
+            .certificate-container-scale {
+                /* จะถูกคำนวณและปรับลดสเกลผ่าน JavaScript เพื่อความสมบูรณ์แบบ */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>WORRUN FUN TOGETHER 2026</h1>
+        
+        <div class="control-panel">
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="กรอกชื่อ-นามสกุล" autocomplete="off">
+            </div>
+            <button class="btn btn-generate" id="btnGenerate">สร้างเกียรติบัตร</button>
+            <button class="btn btn-download" id="btnDownload">ดาวน์โหลดเกียรติบัตร</button>
+        </div>
+
+        <div class="certificate-wrapper">
+            <div id="certificate-container">
+                <div class="name-container">
+                    <span id="cert-name"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('nameInput');
+        const certName = document.getElementById('cert-name');
+        const btnGenerate = document.getElementById('btnGenerate');
+        const btnDownload = document.getElementById('btnDownload');
+        const certContainer = document.getElementById('certificate-container');
+        const certWrapper = document.querySelector('.certificate-wrapper');
+
+        const MAX_FONT_SIZE = 60;
+        const MIN_FONT_SIZE = 36;
+        const CONTAINER_MAX_WIDTH = 1280; // 80% ของ 1600px
+
+        // เพิ่มระบบป้องกันการใช้งานบน LINE In-App Browser และบราว์เซอร์ภายนอกอื่นๆ ที่บล็อกดาวน์โหลด
+        function checkInAppBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            const isLine = ua.indexOf("Line") > -1;
+            const isFb = (ua.indexOf("FBAN") > -1) || (ua.indexOf("FBAV") > -1);
+            
+            if (isLine || isFb) {
+                // หากเป็นแอป LINE หรือ Facebook ให้แจ้งเตือนและพยายามสั่งเปิดบราว์เซอร์หลักของเครื่อง
+                alert("ระบบตรวจพบว่าคุณเปิดผ่านแอปพลิเคชัน (เช่น LINE/Facebook) ซึ่งจะไม่สามารถดาวน์โหลดเกียรติบัตรได้โดยตรง\n\nกรุณากดที่ปุ่มเมนูมุมขวาบน (จุด 3 จุด หรือ สัญลักษณ์แชร์) แล้วเลือก 'เปิดด้วยบราว์เซอร์อื่น' หรือ 'Open in Safari / Chrome' เพื่อดาวน์โหลดครับ");
+                
+                // สำหรับ Android ใน LINE บางเวอร์ชัน สามารถใช้ลิงก์ด้านล่างเพื่อบังคับเปิดบราว์เซอร์นอกได้
+                if (isLine && /Android/i.test(ua)) {
+                    window.location.href = window.location.href.indexOf('?') > -1 ? window.location.href + '&openExternalBrowser=1' : window.location.href + '?openExternalBrowser=1';
+                }
+            }
+        }
+        // เรียกทำงานระบบตรวจสอบทันทีที่โหลดหน้าเว็บ
+        window.addEventListener('DOMContentLoaded', checkInAppBrowser);
+
+        // 1. ฟังก์ชันปรับขนาดฟอนต์อัตโนมัติ (Auto-shrink)
+        function adjustFontSize() {
+            let currentSize = MAX_FONT_SIZE;
+            certName.style.fontSize = currentSize + 'px';
+
+            // ถ้าขนาดของชื่อยาวเกินกรอบที่กำหนด ให้ลดขนาดลงทีละ 2px
+            while (certName.offsetWidth > CONTAINER_MAX_WIDTH && currentSize > MIN_FONT_SIZE) {
+                currentSize -= 2;
+                certName.style.fontSize = currentSize + 'px';
+            }
+        }
+
+        // 2. แสดงผลแบบ Real-time เมื่อพิมพ์ชื่อ
+        nameInput.addEventListener('input', () => {
+            certName.textContent = nameInput.value;
+            adjustFontSize();
+        });
+
+        // 3. ฟังก์ชันปุ่ม "สร้างเกียรติบัตร" (เช็คค่าว่าง)
+        function generateCertificate() {
+            const nameValue = nameInput.value.trim();
+            if (nameValue === "") {
+                alert("กรุณากรอกชื่อ-นามสกุล");
+                nameInput.focus();
+                return false;
+            }
+            certName.textContent = nameValue;
+            adjustFontSize();
+            return true;
+        }
+
+        btnGenerate.addEventListener('click', generateCertificate);
+
+        // กด Enter เพื่อสร้างเกียรติบัตร
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                generateCertificate();
+            }
+        });
+
+        // 4. ดาวน์โหลดเกียรติบัตรคุณภาพสูงด้วย html2canvas (Scale: 3)
+        btnDownload.addEventListener('click', () => {
+            // รันฟังก์ชันสร้างเพื่อตรวจสอบค่าว่างก่อนดาวน์โหลด
+            if (!generateCertificate()) return;
+
+            // ตรวจสอบ In-App Browser อีกครั้งตอนกดดาวน์โหลดเผื่อผู้ใช้ยังไม่เปลี่ยนบราว์เซอร์
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            if (ua.indexOf("Line") > -1 || ua.indexOf("FBAN") > -1 || ua.indexOf("FBAV") > -1) {
+                alert("บราว์เซอร์ของแอปนี้ไม่รองรับการดาวน์โหลดไฟล์ภาพโดยตรง\n\nกรุณากดเมนูมุมขวาบน เพื่อเลือก 'เปิดด้วยบราว์เซอร์ภายนอก' (Safari / Chrome) จึงจะกดดาวน์โหลดได้ครับ");
+                return;
+            }
+
+            // แสดงสถานะกำลังโหลดชั่วคราว
+            const originalBtnText = btnDownload.innerText;
+            btnDownload.innerText = "กำลังดาวน์โหลด...";
+            btnDownload.disabled = true;
+
+            // จัดการบั๊กขนาดพิกเซลที่อาจคลาดเคลื่อนตอนแปลงภาพบนหน้าจอที่ถูกย่อส่วน (Scale)
+            // โดยการรีเซ็ตสเกลเป็น 1 ชั่วคราวก่อนกดถ่ายภาพด้วย html2canvas
+            const currentTransform = certContainer.style.transform;
+            certContainer.style.transform = 'none';
+
+            html2canvas(certContainer, {
+                scale: 3, // เพิ่มความละเอียดภาพ 3 เท่าเพื่อความคมชัดสูงสำหรับงานพิมพ์
+                useCORS: true, // รองรับกรณีดึงภาพข้าม Domain
+                allowTaint: true,
+                logging: false
+            }).then(canvas => {
+                // คืนค่าสเกลกลับมาแสดงผลปกติบนหน้าเว็บ
+                certContainer.style.transform = currentTransform;
+
+                const nameValue = nameInput.value.trim();
+                const fileName = `เกียรติบัตร-${nameValue}.png`;
+                
+                // สร้างลิงก์ดาวน์โหลด
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                // คืนค่าปุ่มดาวน์โหลด
+                btnDownload.innerText = originalBtnText;
+                btnDownload.disabled = false;
+            }).catch(err => {
+                console.error("เกิดข้อผิดพลาดในการดาวน์โหลด:", err);
+                certContainer.style.transform = currentTransform;
+                btnDownload.innerText = originalBtnText;
+                btnDownload.disabled = false;
+                alert("ไม่สามารถดาวน์โหลดได้ กรุณาลองใหม่อีกครั้ง");
+            });
+        });
+
+        // 5. ระบบ Responsive Auto-Scale สำหรับเกียรติบัตร
+        // ปรับย่อขนาดเกียรติบัตรจำลองบนจอคอม/มือถือให้พอดี โดยไม่เสียอัตราส่วน 1600x1131
+        function responsiveScale() {
+            const wrapperWidth = certWrapper.clientWidth - 40; // ลบ padding ออก
+            const targetWidth = 1600;
+            const targetHeight = 1131;
+
+            if (wrapperWidth < targetWidth) {
+                const scale = wrapperWidth / targetWidth;
+                certContainer.style.transform = `scale(${scale})`;
+                // ปรับขนาดความสูงของ Wrapper ตามสเกลที่ย่อจริงเพื่อไม่ให้เหลือพื้นที่ว่างด้านล่าง
+                certWrapper.style.height = (targetHeight * scale + 40) + 'px';
+            } else {
+                certContainer.style.transform = 'none';
+                certWrapper.style.height = 'auto';
+            }
+        }
+
+        // เรียกใช้งานตอนโหลดหน้าเว็บและตอนเปลี่ยนขนาดหน้าจอ
+        window.addEventListener('resize', responsiveScale);
+        window.addEventListener('DOMContentLoaded', responsiveScale);
+        // รันเผื่ออีกครั้งหลังจากโหลดองค์ประกอบเสร็จสมบูรณ์
+        window.addEventListener('load', responsiveScale);
+    </script>
+</body>
+</html>
